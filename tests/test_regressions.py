@@ -110,6 +110,9 @@ class InstallTests(unittest.TestCase):
                              (REPO / "mise/config.toml").read_bytes())
             self.assertEqual((target / ".config/nvim/.stylua.toml").read_bytes(),
                              (REPO / "nvim/.stylua.toml").read_bytes())
+            for name in ("doomsday.json", "doomsday.jpg"):
+                self.assertEqual((target / ".t3/userdata/themes" / name).read_bytes(),
+                                 (REPO / "t3/themes" / name).read_bytes())
             for wall in ("cat-wall.jpeg", "doom-wall.jpg"):
                 self.assertEqual((target / "walls" / wall).read_bytes(), (REPO / "walls" / wall).read_bytes())
             for widget in ("org.fak3.desktops", "org.fak3.ramindicator"):

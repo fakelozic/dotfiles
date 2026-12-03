@@ -179,6 +179,14 @@ sudo akmods --force
 modinfo -F version nvidia
 ```
 
+## T3 Code
+
+`t3/themes/doomsday.json` and its background `doomsday.jpg` install to `~/.t3/userdata/themes`. Choose **Doomsday** in T3 Code's appearance settings.
+
+- Dark green Gruvbox-style colours over a blurred version of the desktop wallpaper.
+- A frosted-glass sidebar (backdrop blur) and a soft glow behind the chat.
+- No animations: an earlier version with a pulsing glow and rising specks kept about a quarter of a CPU core busy while T3 sat idle. The blur on its own costs nothing measurable.
+
 ## Editors
 
 - **Neovim:**

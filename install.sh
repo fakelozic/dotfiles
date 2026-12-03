@@ -97,6 +97,8 @@ required_files=(
   mise/config.toml
   scripts/check-editor-deps
   starship.toml
+  t3/themes/doomsday.json
+  t3/themes/doomsday.jpg
   system/sysctl.d/99-desktop-memory.conf
   system/tmpfiles.d/mglru-min-ttl.conf
   system/zram-generator.conf
@@ -337,6 +339,8 @@ install_dotfiles() {
     "${target_home}/.oh-my-zsh/custom/themes/gruvbox.zsh-theme"
     "${target_home}/walls/cat-wall.jpeg"
     "${target_home}/walls/doom-wall.jpg"
+    "${target_home}/.t3/userdata/themes/doomsday.json"
+    "${target_home}/.t3/userdata/themes/doomsday.jpg"
   )
   for name in "${kde_config_files[@]}"; do
     backup_targets+=("${config_root}/${name}")
@@ -367,6 +371,9 @@ install_dotfiles() {
   install_file "${repo_root}/mise/config.toml" "${config_root}/mise/config.toml"
   install_file "${repo_root}/zsh/themes/gruvbox.zsh-theme" "${target_home}/.oh-my-zsh/custom/themes/gruvbox.zsh-theme"
   install_file "${repo_root}/kde/BreezeCharcoal.colors" "${data_root}/color-schemes/BreezeCharcoal.colors"
+  # T3 Code picks up themes from this folder; choose Doomsday in its settings.
+  install_file "${repo_root}/t3/themes/doomsday.json" "${target_home}/.t3/userdata/themes/doomsday.json"
+  install_file "${repo_root}/t3/themes/doomsday.jpg" "${target_home}/.t3/userdata/themes/doomsday.jpg"
 
   mkdir -p -- "${config_root}/nvim"
   cp -a -- "${repo_root}/nvim/." "${config_root}/nvim/"
