@@ -12,6 +12,16 @@ if has('termguicolors')
   set termguicolors
 endif
 
+" Cursor shape like Neovim: block in normal and visual mode, thin bar in insert,
+" underline in replace. On exit, hand the terminal its own cursor back.
+if &term !~# '^linux'
+  let &t_SI = "\e[6 q"
+  let &t_SR = "\e[4 q"
+  let &t_EI = "\e[2 q"
+  let &t_ti .= "\e[2 q"
+  let &t_te .= "\e[0 q"
+endif
+
 " Familiar layout, with a quiet gutter and no extra UI rows.
 set number relativenumber
 set cursorline
