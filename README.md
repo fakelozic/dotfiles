@@ -183,10 +183,13 @@ modinfo -F version nvidia
 - **Neovim:**
   - transparent Gruvbox, one shared status line and upright comments;
   - Treesitter highlighting for JavaScript, TypeScript/TSX, Go, Rust, Zig, Lua, C and C++;
-  - language servers `ts_ls`, `gopls`, `rust_analyzer`, `lua_ls` and `clangd`, installed by Mason, plus `zls` from mise so it can follow each project's Zig version.
+  - language servers `ts_ls`, `gopls`, `rust_analyzer`, `lua_ls` and `clangd`, installed by Mason, plus `zls` from mise so it can follow each project's Zig version;
+  - no Python, Node, Perl or Ruby providers, since no plugin uses them.
 - **Vim:** `vim/vimrc` installs to `~/.vimrc`.
   - Vim's built-in Retrobox theme, transparent gutters, relative line numbers and a small status line, with no extra plugins.
   - Yank and paste use the Wayland clipboard through `wl-clipboard`, as they do in Neovim.
+  - Fedora's `vim-powerline` package is switched off, so it doesn't replace the status line or start Python on every launch.
+- **Default editor:** `.zshrc` sets `EDITOR` and `VISUAL` to `vim`, so git, crontab and sudoedit open Vim instead of Fedora's default, nano.
 
 The normal installer installs and checks the core editor prerequisites, with Neovim and Node.js from mise. With `--files-only`, install them yourself and check them with `./scripts/check-editor-deps`. Go, Rust, Zig and ZLS come with the developer tools. Zig and ZLS both track their latest release, and a new Zig can come out a few weeks before the matching ZLS; a project that needs a matching pair can pin both in its own `mise.toml`, for example `zig = "0.17"` and `zls = "0.17"`.
 

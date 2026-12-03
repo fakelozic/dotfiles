@@ -1,5 +1,9 @@
 " Minimal Vim: Gruvbox-style colors using Vim's built-in Retrobox theme.
 set nocompatible
+
+" Fedora's vim-powerline package would replace the status line below and start
+" Python on every launch (most of Vim's startup time). Keep it off.
+let g:powerline_loaded = 1
 filetype plugin indent on
 syntax enable
 

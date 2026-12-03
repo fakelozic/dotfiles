@@ -1,5 +1,9 @@
 export ZSH="$HOME/.oh-my-zsh"
 
+# Vim for git commits, crontab, sudoedit and anything else that opens an editor.
+# (Fedora sets nano when nothing else is set.)
+export EDITOR=vim VISUAL=vim
+
 # Starship draws the prompt when installed; otherwise use the bundled Gruvbox theme.
 if (( $+commands[starship] )); then
   ZSH_THEME=""
