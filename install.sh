@@ -104,6 +104,7 @@ required_files=(
   tmux/gruvbox-theme.conf
   vim/vimrc
   walls/cat-wall.jpeg
+  walls/doom-wall.jpg
   zsh/.zshrc
   zsh/.zshrc.local
   zsh/themes/gruvbox.zsh-theme
@@ -335,6 +336,7 @@ install_dotfiles() {
     "${target_home}/.zshrc.local"
     "${target_home}/.oh-my-zsh/custom/themes/gruvbox.zsh-theme"
     "${target_home}/walls/cat-wall.jpeg"
+    "${target_home}/walls/doom-wall.jpg"
   )
   for name in "${kde_config_files[@]}"; do
     backup_targets+=("${config_root}/${name}")
@@ -384,6 +386,7 @@ install_dotfiles() {
 
   mkdir -p -- "${target_home}/walls"
   install -m0644 -- "${repo_root}/walls/cat-wall.jpeg" "${target_home}/walls/cat-wall.jpeg"
+  install -m0644 -- "${repo_root}/walls/doom-wall.jpg" "${target_home}/walls/doom-wall.jpg"
 }
 
 # Writes one KDE setting and tells running applications about it.
@@ -398,7 +401,7 @@ kde_set() {
 }
 
 configure_kde() {
-  local wallpaper="${target_home}/walls/cat-wall.jpeg"
+  local wallpaper="${target_home}/walls/doom-wall.jpg"
   local font_inter='Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
   local count
 
@@ -512,7 +515,7 @@ configure_system() {
   local updatedb="${system_root}/etc/updatedb.conf"
   local dnf_conf="${system_root}/etc/dnf/dnf.conf"
   local login_conf="${system_root}/etc/plasmalogin.conf"
-  local login_wallpaper=/var/lib/plasmalogin/wallpapers/cat-wall.jpeg
+  local login_wallpaper=/var/lib/plasmalogin/wallpapers/doom-wall.jpg
 
   printf 'Applying system tweaks (sudo)...\n'
   # Memory: zram as the main swap, tuned for it, plus MGLRU thrashing protection.
@@ -534,7 +537,7 @@ configure_system() {
 
   # Login screen wallpaper (Plasma Login Manager).
   if [[ -f $login_conf ]]; then
-    system_install "${repo_root}/walls/cat-wall.jpeg" "$login_wallpaper"
+    system_install "${repo_root}/walls/doom-wall.jpg" "$login_wallpaper"
     if [[ -z $system_root ]]; then
       sudo restorecon "$login_wallpaper" 2>/dev/null || true
     fi

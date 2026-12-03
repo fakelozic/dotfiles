@@ -1,6 +1,6 @@
 # Fedora KDE Plasma Gruvbox dotfiles
 
-This repository recreates my Fedora KDE Plasma setup. It mixes Windows and Sway: windows float and you switch apps from the taskbar, but there are six separate workspaces driven from the keyboard. The desktop uses Breeze Charcoal colours with a steel-blue accent taken from the wallpaper, bluegrey Papirus folders and the Inter font. The terminals and editors use stock Gruvbox Dark Hard with JetBrains Mono and no ligatures.
+This repository recreates my Fedora KDE Plasma setup. It mixes Windows and Sway: windows float and you switch apps from the taskbar, but there are six separate workspaces driven from the keyboard. The desktop uses Breeze Charcoal colours with a steel-blue accent, bluegrey Papirus folders and the Inter font. The terminals and editors use stock Gruvbox Dark Hard with JetBrains Mono and no ligatures.
 
 ![Plasma desktop with the bottom panel and nothing open](screenshot-desktop.webp)
 
@@ -87,7 +87,7 @@ The installer applies these settings to the running session:
   - six virtual desktops in one row, switching instantly;
   - blur on, and the slide effect off.
 - **Keyboard:** 250 ms repeat delay and 35 repeats per second. The Razer Viper Mini gets flat pointer acceleration.
-- **Wallpaper:** `walls/cat-wall.jpeg`, on both the desktop and the lock screen.
+- **Wallpaper:** `walls/doom-wall.jpg`, a heavily blurred 4K image in three panels, on both the desktop and the lock screen. The previous one, `walls/cat-wall.jpeg`, is installed next to it in `~/walls`.
 - **Terminal:** Ghostty is the default terminal, so Dolphin's "Open Terminal" uses it.
 - **GTK apps:** KDE's GTK bridge is restarted so GTK apps pick up the accent straight away.
 
@@ -129,12 +129,13 @@ These are in `system/` and are applied only with `--system`. Any file that diffe
 - **MGLRU:** `system/tmpfiles.d/mglru-min-ttl.conf` keeps the last second of each app's working memory from being swapped out. When RAM truly runs out, the kernel closes the largest app instead of freezing the desktop.
 - **File index:** `/etc/updatedb.conf` gets `PRUNENAMES`, so `plocate` skips `.git`, `node_modules`, `target`, `.venv` and `__pycache__`.
 - **dnf:** `/etc/dnf/dnf.conf` gets `max_parallel_downloads=10`.
-- **Login screen:** Plasma Login Manager shows `walls/cat-wall.jpeg` too.
+- **Login screen:** Plasma Login Manager shows `walls/doom-wall.jpg` too.
 
 ## Terminals and shell
 
 - **Ghostty** (`ghostty/config.ghostty`):
   - Gruvbox Dark Hard, JetBrains Mono 12 with no ligatures;
+  - a 60% opaque background with KWin's blur behind it, for a frosted look;
   - no title bar (move windows with `Meta`+drag), no padding, no scrollbar;
   - a cursor trail drawn by `ghostty/shaders/cursor_trail.glsl`. Adjust `DURATION` and `OPACITY` at the top of that file.
 - **Alacritty:** the same Gruvbox Dark Hard colours and font size, kept as a spare terminal.

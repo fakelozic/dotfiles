@@ -110,8 +110,8 @@ class InstallTests(unittest.TestCase):
                              (REPO / "mise/config.toml").read_bytes())
             self.assertEqual((target / ".config/nvim/.stylua.toml").read_bytes(),
                              (REPO / "nvim/.stylua.toml").read_bytes())
-            self.assertEqual((target / "walls/cat-wall.jpeg").read_bytes(),
-                             (REPO / "walls/cat-wall.jpeg").read_bytes())
+            for wall in ("cat-wall.jpeg", "doom-wall.jpg"):
+                self.assertEqual((target / "walls" / wall).read_bytes(), (REPO / "walls" / wall).read_bytes())
             for widget in ("org.fak3.desktops", "org.fak3.ramindicator"):
                 self.assertTrue((target / ".local/share/plasma/plasmoids" / widget / "metadata.json").is_file())
             self.assertTrue((target / ".local/share/color-schemes/BreezeCharcoal.colors").is_file())
@@ -160,9 +160,9 @@ class InstallTests(unittest.TestCase):
             self.assertEqual((root / "etc/updatedb.conf").read_text().count("PRUNENAMES"), 1)
             self.assertEqual((root / "etc/dnf/dnf.conf").read_text().count("max_parallel_downloads"), 1)
             login = (root / "etc/plasmalogin.conf").read_text()
-            self.assertIn("Image=file:///var/lib/plasmalogin/wallpapers/cat-wall.jpeg", login)
+            self.assertIn("Image=file:///var/lib/plasmalogin/wallpapers/doom-wall.jpg", login)
             self.assertNotIn("old.png", login)
-            self.assertTrue((root / "var/lib/plasmalogin/wallpapers/cat-wall.jpeg").is_file())
+            self.assertTrue((root / "var/lib/plasmalogin/wallpapers/doom-wall.jpg").is_file())
 
 
 @unittest.skipUnless(PAPIRUS.exists(), "needs papirus-icon-theme")

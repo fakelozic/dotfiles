@@ -5,8 +5,8 @@ keybind = cmd+s=text:\x01\x73
 keybind = cmd+b=text:\x01\x7a
 
 # aesthetics
-background-opacity = 1
-background-blur = 50
+background-opacity = 0.6
+background-blur = true
 theme = Gruvbox Dark Hard
 macos-titlebar-style = hidden
 # no title bar (move windows with Meta+drag)
