@@ -80,8 +80,8 @@ The installer applies these settings to the running session:
   - Breeze Dark Plasma style and the Breeze Charcoal colour scheme (`kde/BreezeCharcoal.colors`), with the accent saved as steel blue `#477791`;
   - Breeze cursors and window decorations with no borders;
   - a small shadow and no splash screen.
-- **Folder icons:** `kde/build-folder-icons` builds `Papirus-Dark-Bluegrey`, which is Papirus-Dark with bluegrey folders, in `~/.local/share/icons`. It copies the icons rather than linking them, so Flatpak apps show them too. Run it with another Papirus colour (for example `kde/build-folder-icons teal`) to make a different variant.
-- **Fonts:** Inter 10.5 for the interface (9 for the smallest text) and JetBrains Mono 11 for fixed width. `fontconfig/fonts.conf` makes the generic `monospace` font JetBrainsMonoNL, the no-ligatures build.
+- **Folder icons:** `kde/build-folder-icons` builds `Papirus-Dark-Bluegrey`, which is Papirus-Dark with bluegrey folders, in `~/.local/share/icons`. It copies the icons rather than linking them, so Flatpak apps show them too. Run it with another Papirus colour (for example `kde/build-folder-icons teal`) to make a different variant. Zen, Ghostty and Brave keep their own app icons instead of Papirus's versions; the list is `keep_apps` in the script.
+- **Fonts:** Inter 10 for the interface (9 for the smallest text) and JetBrains Mono 12 for fixed width. `fontconfig/fonts.conf` makes the generic `monospace` font JetBrainsMonoNL, the no-ligatures build.
 - **Windows:**
   - focus follows the mouse;
   - six virtual desktops in one row, switching instantly;
@@ -134,10 +134,10 @@ These are in `system/` and are applied only with `--system`. Any file that diffe
 ## Terminals and shell
 
 - **Ghostty** (`ghostty/config.ghostty`):
-  - Gruvbox Dark Hard, JetBrains Mono 13 with no ligatures;
+  - Gruvbox Dark Hard, JetBrains Mono 12 with no ligatures;
   - no title bar (move windows with `Meta`+drag), no padding, no scrollbar;
   - a cursor trail drawn by `ghostty/shaders/cursor_trail.glsl`. Adjust `DURATION` and `OPACITY` at the top of that file.
-- **Alacritty:** the same Gruvbox Dark Hard colours, kept as a spare terminal.
+- **Alacritty:** the same Gruvbox Dark Hard colours and font size, kept as a spare terminal.
 - **tmux:** the prefix is `Ctrl+Space`, with `Ctrl+A` as a second prefix; press either twice to pass it to the program in the pane. The status bar uses stock Gruvbox Dark Hard, and the session chip turns from yellow to purple while the prefix is active.
 - **fastfetch:** `fastfetch/config.jsonc` shows a Fedora logo in Gruvbox blue next to three sections (system, desktop, hardware), with Nerd Font icons and Gruvbox key colours. Run `fastfetch`.
 - **Zsh:** Oh My Zsh with the `git` plugin, plus a one-line Starship prompt with its parts separated by grey pipes:

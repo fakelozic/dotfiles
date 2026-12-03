@@ -173,7 +173,11 @@ class FolderIconTests(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             theme = Path(name) / "Papirus-Dark-Bluegrey"
-            self.assertIn("Inherits=Papirus-Dark,", (theme / "index.theme").read_text())
+            index = (theme / "index.theme").read_text()
+            self.assertIn("Inherits=Papirus-Dark,", index)
+            # Apps that keep their own icon: their directory is searched first.
+            self.assertIn("\nDirectories=original/apps,", index)
+            self.assertIn("\n[original/apps]\n", index)
             files = [p for p in theme.rglob("*.svg")]
             self.assertGreater(len(files), 100)
             # Copies, not links, so Flatpak apps can read them.

@@ -45,5 +45,30 @@ for places in "$papirus"/*/places/; do
   done < <(find "$places" -maxdepth 1 -type l -lname '*-blue*' -print0)
 done
 
+# These apps keep their own icon instead of Papirus's version of it. The
+# original comes from the hicolor theme the app installs it into: its SVG, or
+# else its largest PNG up to 512 px. It goes in one scalable directory, listed
+# first, so it wins over every Papirus directory. An app that is not installed
+# is skipped.
+keep_apps=(app.zen_browser.zen com.mitchellh.ghostty brave-browser)
+hicolor_dirs=(/usr/share/icons/hicolor /var/lib/flatpak/exports/share/icons/hicolor
+              "${HOME}/.local/share/flatpak/exports/share/icons/hicolor")
+sed -i -e 's|^Directories=|Directories=original/apps,|' "${theme}/index.theme"
+printf '\n[original/apps]\nContext=Applications\nSize=256\nMinSize=8\nMaxSize=1024\nType=Scalable\n' \
+  >> "${theme}/index.theme"
+kept=0
+for app in "${keep_apps[@]}"; do
+  original="$(find "${hicolor_dirs[@]}" -path "*/scalable/apps/${app}.svg" 2>/dev/null | head -n 1)"
+  if [[ -z $original ]]; then
+    original="$(find "${hicolor_dirs[@]}" -regextype egrep \
+      -regex ".*/([0-9]+)x\1/apps/${app//./\\.}\.png" 2>/dev/null |
+      awk -F/ '{ split($(NF-2), s, "x"); if (s[1] <= 512) print s[1] "\t" $0 }' |
+      sort -n | tail -n 1 | cut -f2-)"
+  fi
+  [[ -n $original ]] || continue
+  install -Dm0644 -- "$(readlink -f -- "$original")" "${theme}/original/apps/${app}.${original##*.}"
+  kept=$((kept + 1))
+done
+
 gtk-update-icon-cache -q -f -t "$theme" 2>/dev/null || true
-printf '%s: %d folder icons\n' "$name" "$count"
+printf '%s: %d folder icons, %d apps with their own icon\n' "$name" "$count" "$kept"

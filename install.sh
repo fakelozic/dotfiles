@@ -399,7 +399,7 @@ kde_set() {
 
 configure_kde() {
   local wallpaper="${target_home}/walls/cat-wall.jpeg"
-  local font_inter='Inter,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+  local font_inter='Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
   local count
 
   if ((skip_kde)) || [[ -n ${DOTFILES_TARGET_HOME:-} ]]; then
@@ -433,7 +433,7 @@ configure_kde() {
   kde_set kdeglobals General menuFont "$font_inter"
   kde_set kdeglobals General toolBarFont "$font_inter"
   kde_set kdeglobals General smallestReadableFont 'Inter,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
-  kde_set kdeglobals General fixed 'JetBrainsMono Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+  kde_set kdeglobals General fixed 'JetBrainsMono Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
   kde_set kdeglobals WM activeFont "$font_inter"
 
   # Ghostty is the terminal Dolphin and other apps open.
