@@ -84,8 +84,8 @@ The installer applies these settings to the running session:
 - **Fonts:** Inter 10 for the interface (9 for the smallest text) and JetBrains Mono 12 for fixed width. `fontconfig/fonts.conf` makes the generic `monospace` font JetBrainsMonoNL, the no-ligatures build.
 - **Windows:**
   - focus follows the mouse;
-  - six virtual desktops in one row, switching instantly;
-  - blur on, and the slide effect off.
+  - six virtual desktops in one row (per-output), switching instantly;
+  - 0.5× animation speed, blur on (strength 11, noise 6), translucent menus (80%) and move/resize (91%), and the slide effect off.
 - **Keyboard:** 250 ms repeat delay and 35 repeats per second. The Razer Viper Mini gets flat pointer acceleration.
 - **Wallpaper:** `walls/doom-wall.jpg`, a heavily blurred 4K image in three panels, on both the desktop and the lock screen. The previous one, `walls/cat-wall.jpeg`, is installed next to it in `~/walls`.
 - **Terminal:** Ghostty is the default terminal, so Dolphin's "Open Terminal" uses it.

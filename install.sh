@@ -451,7 +451,9 @@ configure_kde() {
   kde_set kdeglobals General TerminalService com.mitchellh.ghostty.desktop
 
   # Windows: focus follows the mouse, no window borders, instant desktop switching.
+  kde_set kdeglobals KDE AnimationDurationFactor 0.5
   kde_set kwinrc Windows FocusPolicy FocusFollowsMouse
+  kde_set kwinrc Windows PerOutputVirtualDesktops true
   kde_set kwinrc org.kde.kdecoration2 BorderSize None
   kde_set kwinrc org.kde.kdecoration2 BorderSizeAuto false
   kde_set kwinrc Plugins blurEnabled true
@@ -464,7 +466,7 @@ configure_kde() {
   kde_set kwinrc TabBox HighlightWindows false
   kde_set breezerc Common OutlineEnabled false
   kde_set breezerc Common ShadowSize ShadowSmall
-  kde_set breezerc Style MenuOpacity 85
+  kde_set breezerc Style MenuOpacity 80
   kde_set breezerc Windeco TitleAlignment AlignLeft
   kde_set ksplashrc KSplash Engine none
   kde_set ksplashrc KSplash Theme None
