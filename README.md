@@ -131,6 +131,8 @@ These are in `system/` and are applied only with `--system`. Any file that diffe
 - **dnf:** `/etc/dnf/dnf.conf` gets `max_parallel_downloads=10`.
 - **Login screen:** Plasma Login Manager shows `walls/doom-wall.jpg` too.
 
+For additional machine-specific tweaks (DrKonqi coredump caps, inotify/BBR sysctl, Btrfs `noatime`, Baloo exclusions, and optional service/maintenance checks), see [SUGGESTIONS.md](SUGGESTIONS.md).
+
 ## Terminals and shell
 
 - **Ghostty** (`ghostty/config.ghostty`):

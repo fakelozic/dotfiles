@@ -612,6 +612,7 @@ reload_session
 
 printf '\nDone. Your previous configuration is in:\n  %s\n' "$backup_root"
 printf 'Open new Ghostty windows to see terminal changes. Some KDE changes need a new login.\n'
+printf 'See SUGGESTIONS.md for optional post-install system tweaks and maintenance checks.\n'
 
 if ((nvidia_installed)) && command -v mokutil >/dev/null 2>&1 \
   && mokutil --sb-state 2>/dev/null | grep -qi enabled; then
