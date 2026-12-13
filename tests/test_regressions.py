@@ -118,6 +118,10 @@ class InstallTests(unittest.TestCase):
             for widget in ("org.fak3.desktops", "org.fak3.ramindicator"):
                 self.assertTrue((target / ".local/share/plasma/plasmoids" / widget / "metadata.json").is_file())
             self.assertTrue((target / ".local/share/color-schemes/BreezeCharcoal.colors").is_file())
+            theme = target / ".local/share/plasma/desktoptheme/breeze-charcoal-panel"
+            for asset in ("metadata.json", "plasmarc", "solid/widgets/panel-background.svgz"):
+                self.assertEqual((theme / asset).read_bytes(),
+                                 (REPO / "kde/breeze-charcoal-panel" / asset).read_bytes())
             # Ghostty gets the shader as a full path into the target home.
             ghostty = (target / ".config/ghostty/config.ghostty").read_text()
             self.assertIn(f"custom-shader = {target}/.config/ghostty/shaders/cursor_trail.glsl", ghostty)

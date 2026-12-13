@@ -15,7 +15,7 @@ if (built) {
   panel.location = "bottom";
   panel.height = 38;
   panel.floating = true;
-  panel.opacity = "translucent";
+  panel.opacity = "adaptive";
 
   // Clock: JetBrains Mono, seconds always, 24-hour, "Tue 10 Nov" beside the time.
   var clock = panel.addWidget("org.kde.plasma.digitalclock");

@@ -77,7 +77,7 @@ Installer options:
 The installer applies these settings to the running session:
 
 - **Look:**
-  - Breeze Dark Plasma style and the Breeze Charcoal colour scheme (`kde/BreezeCharcoal.colors`), with the accent saved as steel blue `#477791`;
+  - Breeze Charcoal Panel Plasma style and the Breeze Charcoal colour scheme (`kde/BreezeCharcoal.colors`), with the accent saved as steel blue `#477791`;
   - Breeze cursors and window decorations with no borders;
   - a small shadow and no splash screen.
 - **Folder icons:** `kde/build-folder-icons` builds `Papirus-Dark-Bluegrey`, which is Papirus-Dark with bluegrey folders, in `~/.local/share/icons`. It copies the icons rather than linking them, so Flatpak apps show them too. Run it with another Papirus colour (for example `kde/build-folder-icons teal`) to make a different variant. Zen, Ghostty and Brave keep their own app icons instead of Papirus's versions; the list is `keep_apps` in the script.
@@ -108,7 +108,7 @@ Plasma's own shortcuts are unchanged. For example: `Meta+W` (Overview), `Meta+V`
 
 ### Panel
 
-The installer builds the panel with `kde/panel.js`, a Plasma script, the first time it runs inside Plasma. It replaces Fedora's default panel with a floating, translucent 38 px bar at the bottom holding, from left to right:
+The installer builds the panel with `kde/panel.js`, a Plasma script, the first time it runs inside Plasma. It replaces Fedora's default panel with a 38 px bottom panel with adaptive opacity. It stays translucent while floating and turns dark charcoal (`#101112`) when a window is maximized. For an existing panel, select **Adaptive** under **Opacity** in panel settings. From left to right, the panel contains
 
 - **Digital Clock:** JetBrainsMono Nerd Font 12, seconds always, 24-hour, and the date as `ddd d MMM` beside the time;
 - **Application Launcher**, with a plain circle icon;

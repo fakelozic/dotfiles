@@ -89,6 +89,9 @@ required_files=(
   ghostty/config.ghostty
   ghostty/shaders/cursor_trail.glsl
   kde/BreezeCharcoal.colors
+  kde/breeze-charcoal-panel/metadata.json
+  kde/breeze-charcoal-panel/plasmarc
+  kde/breeze-charcoal-panel/solid/widgets/panel-background.svgz
   kde/build-folder-icons
   kde/panel.js
   kde/plasmoids/org.fak3.desktops/metadata.json
@@ -309,6 +312,7 @@ install_file() {
 # KDE keeps these in single files that the settings below change in place.
 kde_config_files=(
   kdeglobals
+  plasmarc
   kwinrc
   breezerc
   kcminputrc
@@ -331,6 +335,7 @@ install_dotfiles() {
     "${config_root}/starship.toml"
     "${config_root}/tmux"
     "${data_root}/color-schemes/BreezeCharcoal.colors"
+    "${data_root}/plasma/desktoptheme/breeze-charcoal-panel"
     "${data_root}/plasma/plasmoids/org.fak3.desktops"
     "${data_root}/plasma/plasmoids/org.fak3.ramindicator"
     "${target_home}/.vimrc"
@@ -371,6 +376,9 @@ install_dotfiles() {
   install_file "${repo_root}/mise/config.toml" "${config_root}/mise/config.toml"
   install_file "${repo_root}/zsh/themes/gruvbox.zsh-theme" "${target_home}/.oh-my-zsh/custom/themes/gruvbox.zsh-theme"
   install_file "${repo_root}/kde/BreezeCharcoal.colors" "${data_root}/color-schemes/BreezeCharcoal.colors"
+  for name in metadata.json plasmarc solid/widgets/panel-background.svgz; do
+    install_file "${repo_root}/kde/breeze-charcoal-panel/${name}" "${data_root}/plasma/desktoptheme/breeze-charcoal-panel/${name}"
+  done
   # T3 Code picks up themes from this folder; choose Doomsday in its settings.
   install_file "${repo_root}/t3/themes/doomsday.json" "${target_home}/.t3/userdata/themes/doomsday.json"
   install_file "${repo_root}/t3/themes/doomsday.jpg" "${target_home}/.t3/userdata/themes/doomsday.jpg"
@@ -421,9 +429,9 @@ configure_kde() {
   fi
 
   printf 'Applying KDE settings...\n'
-  # Look: Breeze Dark panels, the Breeze Charcoal colour scheme with a steel-blue
+  # Look: adaptive charcoal panels, the Breeze Charcoal colour scheme with a steel-blue
   # accent taken from the wallpaper, Breeze cursors and bluegrey Papirus folders.
-  plasma-apply-desktoptheme breeze-dark >/dev/null || true
+  plasma-apply-desktoptheme breeze-charcoal-panel >/dev/null || true
   if [[ $(kreadconfig6 --group General --key ColorScheme) != BreezeCharcoal ]]; then
     plasma-apply-colorscheme BreezeCharcoal >/dev/null || true
   fi
