@@ -144,7 +144,7 @@ For additional machine-specific tweaks (DrKonqi coredump caps, inotify/BBR sysct
 
 - **Ghostty** (`ghostty/config.ghostty`):
   - Gruvbox Dark Hard, JetBrains Mono 12 with no ligatures;
-  - a 60% opaque background with KWin's blur behind it, for a frosted look;
+  - a 75% opaque background with KWin's blur behind it, for a frosted look. The background is Gruvbox's `#1d2021` a step darker (`#141617`, same hue), so the blurred wallpaper does not wash it out;
   - no title bar (move windows with `Meta`+drag), no padding, no scrollbar;
   - a cursor trail drawn by `ghostty/shaders/cursor_trail.glsl`. Adjust `DURATION` and `OPACITY` at the top of that file.
 - **Alacritty:** the same Gruvbox Dark Hard colours and font size, kept as a spare terminal.

@@ -5,9 +5,11 @@ keybind = cmd+s=text:\x01\x73
 keybind = cmd+b=text:\x01\x7a
 
 # aesthetics
-background-opacity = 0.6
-background-blur = true
 theme = Gruvbox Dark Hard
+# Gruvbox Dark Hard's own background (#1d2021) a step darker, same hue
+background = #141617
+background-opacity = 0.75
+background-blur = true
 macos-titlebar-style = hidden
 # no title bar (move windows with Meta+drag)
 window-decoration = none
