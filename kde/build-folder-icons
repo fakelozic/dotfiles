@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds a personal Papirus-Dark variant whose folders use another Papirus
 # colour. Usage: build-folder-icons [colour] [icons-dir]
-#   colour     a Papirus folder colour (default: bluegrey)
+#   colour     a Papirus folder colour (default: bluegrey), or one of the
+#              custom colours below (spike)
 #   icons-dir  where to create the theme (default: ~/.local/share/icons)
 # The icons are copied, not symlinked: Flatpak apps see ~/.local/share/icons
 # but not /usr/share/icons, so links into /usr/share would break there.
@@ -9,6 +10,16 @@ set -Eeuo pipefail
 
 colour="${1:-bluegrey}"
 icons_dir="${2:-${HOME}/.local/share/icons}"
+
+# Custom colours are Papirus's blue folders with their colours swapped.
+# Each entry: blue-colour:new-colour, for the back, front, symbol and paper.
+declare -A custom_colours=(
+  [spike]='4877b1:8085b0 5294e2:b2b4dd 1d344f:32354d e4e4e4:eeefff'
+)
+base="$colour"
+if [[ -n ${custom_colours[$colour]:-} ]]; then
+  base=blue
+fi
 papirus=/usr/share/icons/Papirus
 papirus_dark=/usr/share/icons/Papirus-Dark
 name="Papirus-Dark-${colour^}"
@@ -18,7 +29,7 @@ if [[ ! -f ${papirus_dark}/index.theme ]]; then
   printf 'Papirus is not installed (sudo dnf install papirus-icon-theme).\n' >&2
   exit 1
 fi
-if ! compgen -G "${papirus}/48x48/places/folder-${colour}.svg" >/dev/null; then
+if ! compgen -G "${papirus}/48x48/places/folder-${base}.svg" >/dev/null; then
   printf 'Papirus has no "%s" folder colour.\n' "$colour" >&2
   exit 1
 fi
@@ -38,12 +49,20 @@ for places in "$papirus"/*/places/; do
   size="$(basename -- "$(dirname -- "$places")")"
   while IFS= read -r -d '' link; do
     target="$(readlink -- "$link")"
-    coloured="${places}${target/-blue/-${colour}}"
+    coloured="${places}${target/-blue/-${base}}"
     [[ -e $coloured ]] || continue
     install -Dm0644 -- "$(readlink -f -- "$coloured")" "${theme}/${size}/places/$(basename -- "$link")"
     count=$((count + 1))
   done < <(find "$places" -maxdepth 1 -type l -lname '*-blue*' -print0)
 done
+
+if [[ -n ${custom_colours[$colour]:-} ]]; then
+  swaps=()
+  for pair in ${custom_colours[$colour]}; do
+    swaps+=(-e "s/#${pair%%:*}/#${pair##*:}/gI")
+  done
+  find "$theme" -path '*/places/*' -name '*.svg' -exec sed -i "${swaps[@]}" {} +
+fi
 
 # These apps keep their own icon instead of Papirus's version of it. The
 # original comes from the hicolor theme the app installs it into: its SVG, or

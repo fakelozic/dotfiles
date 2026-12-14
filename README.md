@@ -80,7 +80,7 @@ The installer applies these settings to the running session:
   - Breeze Charcoal Panel Plasma style and the Breeze Charcoal colour scheme (`kde/BreezeCharcoal.colors`), with the accent saved as steel blue `#477791`;
   - Breeze cursors and window decorations with no borders;
   - a small shadow and no splash screen.
-- **Folder icons:** `kde/build-folder-icons` builds `Papirus-Dark-Bluegrey`, which is Papirus-Dark with bluegrey folders, in `~/.local/share/icons`. It copies the icons rather than linking them, so Flatpak apps show them too. Run it with another Papirus colour (for example `kde/build-folder-icons teal`) to make a different variant. Zen, Ghostty and Brave keep their own app icons instead of Papirus's versions; the list is `keep_apps` in the script.
+- **Folder icons:** `kde/build-folder-icons` builds `Papirus-Dark-Bluegrey`, which is Papirus-Dark with bluegrey folders, in `~/.local/share/icons`. It copies the icons rather than linking them, so Flatpak apps show them too. Run it with another Papirus colour (for example `kde/build-folder-icons teal`) to make a different variant. `kde/build-folder-icons spike` makes `Papirus-Dark-Spike`, Papirus's blue folders recoloured lavender; the installer builds it too. Zen, Ghostty and Brave keep their own app icons instead of Papirus's versions; the list is `keep_apps` in the script.
 - **Fonts:** Inter 10 for the interface (9 for the smallest text) and JetBrains Mono 12 for fixed width. `fontconfig/fonts.conf` makes the generic `monospace` font JetBrainsMonoNL, the no-ligatures build.
 - **Windows:**
   - focus follows the mouse;
@@ -88,6 +88,13 @@ The installer applies these settings to the running session:
   - 0.5× animation speed, blur on (strength 11, noise 6), translucent menus (80%) and move/resize (91%), and the slide effect off.
 - **Keyboard:** 250 ms repeat delay and 35 repeats per second. The Razer Viper Mini gets flat pointer acceleration.
 - **Wallpaper:** `walls/doom-wall.jpg`, a heavily blurred 4K image in three panels, on both the desktop and the lock screen. The previous one, `walls/cat-wall.jpeg`, is installed next to it in `~/walls`.
+- **Spike (optional):** a second look the installer copies but does not apply. `kde/Spike.colors` is near-black graphite with a very faint lavender tint (about a third of the old Midnight Dark's colour) and a lavender `#B2B4DD` accent. It goes with `walls/spike-wall.png` and the `Papirus-Dark-Spike` folders. Its choices:
+  - off-white `#E1E2E6` text instead of pure white, so text on near-black does not glare (APCA Lc about 89);
+  - title bars and toolbars darker than the content: the darkest part is `#121212`-ish, and file lists and text fields are the lightest (`#18181B`-ish);
+  - secondary text and links bright enough for small labels (APCA Lc 60 and 75 or more);
+  - unfocused windows show dimmer title and toolbar text, the only focus cue, so side-by-side windows stay fully readable.
+
+  Pick **Spike** under System Settings → Colors & Themes → Colors, `walls/spike-wall.png` as the wallpaper, and `Papirus-Dark-Spike` under Icons.
 - **Terminal:** Ghostty is the default terminal, so Dolphin's "Open Terminal" uses it.
 - **GTK apps:** KDE's GTK bridge is restarted so GTK apps pick up the accent straight away.
 
@@ -183,11 +190,19 @@ modinfo -F version nvidia
 
 ## T3 Code
 
-`t3/themes/doomsday.json` and its background `doomsday.jpg` install to `~/.t3/userdata/themes`. Choose **Doomsday** in T3 Code's appearance settings.
+`t3/themes/doomsday.json` and `t3/themes/spike.json`, each with its background image, install to `~/.t3/userdata/themes`. Choose **Doomsday** or **Spike** in T3 Code's appearance settings.
+
+Doomsday:
 
 - Dark green Gruvbox-style colours over a blurred version of the desktop wallpaper.
 - A frosted-glass sidebar (backdrop blur) and a soft glow behind the chat.
 - No animations: an earlier version with a pulsing glow and rising specks kept about a quarter of a CPU core busy while T3 sat idle. The blur on its own costs nothing measurable.
+
+Spike matches the KDE Spike colours:
+
+- The Spike wallpaper blurred (12 px) and dimmed behind the chat, with a dark frosted sidebar.
+- Off-white text, lavender `#CACDF4` links and a quiet highlight on the open thread.
+- Lavender buttons with dark text. Destructive buttons (Confirm, Delete) use the same style in a soft rose, `#EBA0A7`.
 
 ## Editors
 
@@ -217,7 +232,7 @@ They check:
 - **Editor prerequisites:** the version checks.
 - **Installer:** two installs into a temporary home within the same second. Files arrive in place, Ghostty gets the shader's full path, and each run's backups survive.
 - **System tweaks:** applied twice into a temporary root with `sudo` mocked. Each tweak is added only once, and the original files are kept.
-- **Folder icons:** the theme is built from real files (no links), and an unknown colour is refused.
+- **Folder icons:** the theme is built from real files (no links), the Spike variant has no Papirus blue left, and an unknown colour is refused.
 - **Shortcuts:** key codes match Qt's.
 
 The installer and system checks need Fedora and a non-root user. Live KDE changes are not tested here, but `python3 kde/shortcuts.py --check` compares the shortcuts against a running session.

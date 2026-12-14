@@ -110,16 +110,19 @@ class InstallTests(unittest.TestCase):
                              (REPO / "mise/config.toml").read_bytes())
             self.assertEqual((target / ".config/nvim/.stylua.toml").read_bytes(),
                              (REPO / "nvim/.stylua.toml").read_bytes())
-            for name in ("doomsday.json", "doomsday.jpg"):
+            for name in ("doomsday.json", "doomsday.jpg", "spike.json", "spike.jpg"):
                 self.assertEqual((target / ".t3/userdata/themes" / name).read_bytes(),
                                  (REPO / "t3/themes" / name).read_bytes())
-            for wall in ("cat-wall.jpeg", "doom-wall.jpg"):
+            for wall in ("cat-wall.jpeg", "doom-wall.jpg", "spike-wall.png"):
                 self.assertEqual((target / "walls" / wall).read_bytes(), (REPO / "walls" / wall).read_bytes())
             for widget in ("org.fak3.desktops", "org.fak3.ramindicator"):
                 self.assertTrue((target / ".local/share/plasma/plasmoids" / widget / "metadata.json").is_file())
-            self.assertTrue((target / ".local/share/color-schemes/BreezeCharcoal.colors").is_file())
+            for scheme in ("BreezeCharcoal.colors", "Spike.colors"):
+                self.assertEqual((target / ".local/share/color-schemes" / scheme).read_bytes(),
+                                 (REPO / "kde" / scheme).read_bytes())
             theme = target / ".local/share/plasma/desktoptheme/breeze-charcoal-panel"
-            for asset in ("metadata.json", "plasmarc", "solid/widgets/panel-background.svgz"):
+            for asset in ("metadata.json", "plasmarc", "solid/widgets/panel-background.svgz",
+                          "widgets/tasks.svgz"):
                 self.assertEqual((theme / asset).read_bytes(),
                                  (REPO / "kde/breeze-charcoal-panel" / asset).read_bytes())
             # Ghostty gets the shader as a full path into the target home.
@@ -191,6 +194,21 @@ class FolderIconTests(unittest.TestCase):
             self.assertFalse(any(p.is_symlink() for p in theme.rglob("*")))
             self.assertEqual((theme / "48x48/places/folder.svg").read_bytes(), PAPIRUS.read_bytes())
             self.assertTrue((theme / "48x48@2x/places/folder.svg").is_file())
+
+    def test_spike_folders_are_recoloured_blue(self):
+        with tempfile.TemporaryDirectory(prefix="dotfiles-icons-") as name:
+            result = subprocess.run([str(REPO / "kde/build-folder-icons"), "spike", name],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            theme = Path(name) / "Papirus-Dark-Spike"
+            folder = (theme / "48x48/places/folder.svg").read_text().lower()
+            for colour in ("#8085b0", "#b2b4dd", "#eeefff"):
+                self.assertIn(colour, folder)
+            # No Papirus blue is left in any folder icon.
+            for svg in theme.glob("*/places/*.svg"):
+                text = svg.read_text().lower()
+                for blue in ("#4877b1", "#5294e2", "#1d344f"):
+                    self.assertNotIn(blue, text, svg.name)
 
     def test_unknown_colour_is_refused(self):
         with tempfile.TemporaryDirectory(prefix="dotfiles-icons-") as name:

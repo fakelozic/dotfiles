@@ -89,9 +89,11 @@ required_files=(
   ghostty/config.ghostty
   ghostty/shaders/cursor_trail.glsl
   kde/BreezeCharcoal.colors
+  kde/Spike.colors
   kde/breeze-charcoal-panel/metadata.json
   kde/breeze-charcoal-panel/plasmarc
   kde/breeze-charcoal-panel/solid/widgets/panel-background.svgz
+  kde/breeze-charcoal-panel/widgets/tasks.svgz
   kde/build-folder-icons
   kde/panel.js
   kde/plasmoids/org.fak3.desktops/metadata.json
@@ -102,6 +104,8 @@ required_files=(
   starship.toml
   t3/themes/doomsday.json
   t3/themes/doomsday.jpg
+  t3/themes/spike.json
+  t3/themes/spike.jpg
   system/sysctl.d/99-desktop-memory.conf
   system/tmpfiles.d/mglru-min-ttl.conf
   system/zram-generator.conf
@@ -110,6 +114,7 @@ required_files=(
   vim/vimrc
   walls/cat-wall.jpeg
   walls/doom-wall.jpg
+  walls/spike-wall.png
   zsh/.zshrc
   zsh/.zshrc.local
   zsh/themes/gruvbox.zsh-theme
@@ -335,6 +340,7 @@ install_dotfiles() {
     "${config_root}/starship.toml"
     "${config_root}/tmux"
     "${data_root}/color-schemes/BreezeCharcoal.colors"
+    "${data_root}/color-schemes/Spike.colors"
     "${data_root}/plasma/desktoptheme/breeze-charcoal-panel"
     "${data_root}/plasma/plasmoids/org.fak3.desktops"
     "${data_root}/plasma/plasmoids/org.fak3.ramindicator"
@@ -344,8 +350,11 @@ install_dotfiles() {
     "${target_home}/.oh-my-zsh/custom/themes/gruvbox.zsh-theme"
     "${target_home}/walls/cat-wall.jpeg"
     "${target_home}/walls/doom-wall.jpg"
+    "${target_home}/walls/spike-wall.png"
     "${target_home}/.t3/userdata/themes/doomsday.json"
     "${target_home}/.t3/userdata/themes/doomsday.jpg"
+    "${target_home}/.t3/userdata/themes/spike.json"
+    "${target_home}/.t3/userdata/themes/spike.jpg"
   )
   for name in "${kde_config_files[@]}"; do
     backup_targets+=("${config_root}/${name}")
@@ -376,12 +385,15 @@ install_dotfiles() {
   install_file "${repo_root}/mise/config.toml" "${config_root}/mise/config.toml"
   install_file "${repo_root}/zsh/themes/gruvbox.zsh-theme" "${target_home}/.oh-my-zsh/custom/themes/gruvbox.zsh-theme"
   install_file "${repo_root}/kde/BreezeCharcoal.colors" "${data_root}/color-schemes/BreezeCharcoal.colors"
-  for name in metadata.json plasmarc solid/widgets/panel-background.svgz; do
+  # Spike: the lavender colour scheme that goes with walls/spike-wall.png. Not applied by default.
+  install_file "${repo_root}/kde/Spike.colors" "${data_root}/color-schemes/Spike.colors"
+  for name in metadata.json plasmarc solid/widgets/panel-background.svgz widgets/tasks.svgz; do
     install_file "${repo_root}/kde/breeze-charcoal-panel/${name}" "${data_root}/plasma/desktoptheme/breeze-charcoal-panel/${name}"
   done
-  # T3 Code picks up themes from this folder; choose Doomsday in its settings.
-  install_file "${repo_root}/t3/themes/doomsday.json" "${target_home}/.t3/userdata/themes/doomsday.json"
-  install_file "${repo_root}/t3/themes/doomsday.jpg" "${target_home}/.t3/userdata/themes/doomsday.jpg"
+  # T3 Code picks up themes from this folder; choose Doomsday or Spike in its settings.
+  for name in doomsday.json doomsday.jpg spike.json spike.jpg; do
+    install_file "${repo_root}/t3/themes/${name}" "${target_home}/.t3/userdata/themes/${name}"
+  done
 
   mkdir -p -- "${config_root}/nvim"
   cp -a -- "${repo_root}/nvim/." "${config_root}/nvim/"
@@ -395,13 +407,15 @@ install_dotfiles() {
 
   if [[ -f /usr/share/icons/Papirus-Dark/index.theme ]]; then
     "${repo_root}/kde/build-folder-icons" bluegrey "${data_root}/icons"
+    "${repo_root}/kde/build-folder-icons" spike "${data_root}/icons"
   else
-    printf 'Papirus is not installed; skipping the bluegrey folder icons.\n'
+    printf 'Papirus is not installed; skipping the bluegrey and spike folder icons.\n'
   fi
 
   mkdir -p -- "${target_home}/walls"
   install -m0644 -- "${repo_root}/walls/cat-wall.jpeg" "${target_home}/walls/cat-wall.jpeg"
   install -m0644 -- "${repo_root}/walls/doom-wall.jpg" "${target_home}/walls/doom-wall.jpg"
+  install -m0644 -- "${repo_root}/walls/spike-wall.png" "${target_home}/walls/spike-wall.png"
 }
 
 # Writes one KDE setting and tells running applications about it.
