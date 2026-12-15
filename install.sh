@@ -89,11 +89,27 @@ required_files=(
   ghostty/config.ghostty
   ghostty/shaders/cursor_trail.glsl
   kde/BreezeCharcoal.colors
+  kde/GruvboxAnime.colors
   kde/Spike.colors
+  kde/apply-colors
   kde/breeze-charcoal-panel/metadata.json
   kde/breeze-charcoal-panel/plasmarc
   kde/breeze-charcoal-panel/solid/widgets/panel-background.svgz
   kde/breeze-charcoal-panel/widgets/tasks.svgz
+  kde/gruvbox-anime-panel/metadata.json
+  kde/gruvbox-anime-panel/plasmarc
+  kde/gruvbox-anime-panel/solid/widgets/panel-background.svgz
+  kde/gruvbox-anime-panel/widgets/slider.svgz
+  kde/gruvbox-anime-panel/widgets/tabbar.svgz
+  kde/gruvbox-anime-panel/widgets/tasks.svgz
+  kde/gruvbox-anime-panel/widgets/viewitem.svgz
+  kitty/catnap-amber.png
+  kitty/catnap.jsonc
+  kitty/catnap.sh
+  kitty/colors/catnap.vim
+  kitty/kitty.conf
+  kitty/starship.toml
+  kitty/startup.session
   kde/build-folder-icons
   kde/panel.js
   kde/plasmoids/org.fak3.desktops/metadata.json
@@ -104,6 +120,8 @@ required_files=(
   starship.toml
   t3/themes/doomsday.json
   t3/themes/doomsday.jpg
+  t3/themes/gruvbox-anime.json
+  t3/themes/gruvbox-anime.jpg
   t3/themes/spike.json
   t3/themes/spike.jpg
   system/sysctl.d/99-desktop-memory.conf
@@ -114,6 +132,7 @@ required_files=(
   vim/vimrc
   walls/cat-wall.jpeg
   walls/doom-wall.jpg
+  walls/gruvbox-anime-wall.jpg
   walls/spike-wall.png
   zsh/.zshrc
   zsh/.zshrc.local
@@ -341,7 +360,10 @@ install_dotfiles() {
     "${config_root}/tmux"
     "${data_root}/color-schemes/BreezeCharcoal.colors"
     "${data_root}/color-schemes/Spike.colors"
+    "${data_root}/color-schemes/GruvboxAnime.colors"
     "${data_root}/plasma/desktoptheme/breeze-charcoal-panel"
+    "${data_root}/plasma/desktoptheme/gruvbox-anime-panel"
+    "${config_root}/kitty"
     "${data_root}/plasma/plasmoids/org.fak3.desktops"
     "${data_root}/plasma/plasmoids/org.fak3.ramindicator"
     "${target_home}/.vimrc"
@@ -350,6 +372,7 @@ install_dotfiles() {
     "${target_home}/.oh-my-zsh/custom/themes/gruvbox.zsh-theme"
     "${target_home}/walls/cat-wall.jpeg"
     "${target_home}/walls/doom-wall.jpg"
+    "${target_home}/walls/gruvbox-anime-wall.jpg"
     "${target_home}/walls/spike-wall.png"
     "${target_home}/.t3/userdata/themes/doomsday.json"
     "${target_home}/.t3/userdata/themes/doomsday.jpg"
@@ -390,8 +413,20 @@ install_dotfiles() {
   for name in metadata.json plasmarc solid/widgets/panel-background.svgz widgets/tasks.svgz; do
     install_file "${repo_root}/kde/breeze-charcoal-panel/${name}" "${data_root}/plasma/desktoptheme/breeze-charcoal-panel/${name}"
   done
-  # T3 Code picks up themes from this folder; choose Doomsday or Spike in its settings.
-  for name in doomsday.json doomsday.jpg spike.json spike.jpg; do
+  # Gruvbox Anime: Gruvbox colours on neutral grey text, with its own panel theme for the
+  # sage and grey taskbar marks. Not applied by default; kde/apply-colors GruvboxAnime does it.
+  install_file "${repo_root}/kde/GruvboxAnime.colors" "${data_root}/color-schemes/GruvboxAnime.colors"
+  for name in metadata.json plasmarc solid/widgets/panel-background.svgz widgets/slider.svgz \
+      widgets/tabbar.svgz widgets/tasks.svgz widgets/viewitem.svgz; do
+    install_file "${repo_root}/kde/gruvbox-anime-panel/${name}" "${data_root}/plasma/desktoptheme/gruvbox-anime-panel/${name}"
+  done
+  # Kitty (a terminal to try next to Ghostty): Gruvbox Anime colours, the Catnap greeting,
+  # its own prompt, and a Vim/Neovim colour scheme that reads the same palette.
+  for name in kitty.conf starship.toml catnap.sh catnap.jsonc catnap-amber.png startup.session colors/catnap.vim; do
+    install_file "${repo_root}/kitty/${name}" "${config_root}/kitty/${name}"
+  done
+  # T3 Code picks up themes from this folder; choose Doomsday, Spike or Gruvbox Anime in its settings.
+  for name in doomsday.json doomsday.jpg spike.json spike.jpg gruvbox-anime.json gruvbox-anime.jpg; do
     install_file "${repo_root}/t3/themes/${name}" "${target_home}/.t3/userdata/themes/${name}"
   done
 
@@ -416,6 +451,7 @@ install_dotfiles() {
   install -m0644 -- "${repo_root}/walls/cat-wall.jpeg" "${target_home}/walls/cat-wall.jpeg"
   install -m0644 -- "${repo_root}/walls/doom-wall.jpg" "${target_home}/walls/doom-wall.jpg"
   install -m0644 -- "${repo_root}/walls/spike-wall.png" "${target_home}/walls/spike-wall.png"
+  install -m0644 -- "${repo_root}/walls/gruvbox-anime-wall.jpg" "${target_home}/walls/gruvbox-anime-wall.jpg"
 }
 
 # Writes one KDE setting and tells running applications about it.

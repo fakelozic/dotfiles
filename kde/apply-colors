@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Switches the whole KDE look to one of the colour schemes in kde/:
+#   kde/apply-colors BreezeCharcoal | Spike | GruvboxAnime
+# Besides the colour scheme it:
+# - copies [Colors:Header][Inactive] (the dimmer titles on unfocused windows), which
+#   plasma-apply-colorscheme leaves out;
+# - picks the panel theme that goes with the scheme (Gruvbox Anime has its own taskbar,
+#   slider and hover marks);
+# - keeps the steel-blue accent only for Breeze Charcoal. Spike and Gruvbox Anime set their
+#   own selection and focus colours, which a saved accent colour would replace.
+set -euo pipefail
+
+name=${1:-}
+data_root=${XDG_DATA_HOME:-$HOME/.local/share}
+scheme="${data_root}/color-schemes/${name}.colors"
+if [[ -z $name || ! -f $scheme ]]; then
+  printf 'usage: %s BreezeCharcoal|Spike|GruvboxAnime (looked for %s)\n' "${0##*/}" "$scheme" >&2
+  exit 2
+fi
+
+case $name in
+  GruvboxAnime) panel=gruvbox-anime-panel ;;
+  *) panel=breeze-charcoal-panel ;;
+esac
+
+if [[ $name == BreezeCharcoal ]]; then
+  plasma-apply-colorscheme "$name" >/dev/null || true
+  plasma-apply-colorscheme --accent-color '#477791' >/dev/null || true
+  kwriteconfig6 --file kdeglobals --group General --key AccentColor 71,119,145
+else
+  kwriteconfig6 --file kdeglobals --group General --key AccentColor --delete
+  kwriteconfig6 --file kdeglobals --group General --key LastUsedCustomAccentColor --delete
+  plasma-apply-colorscheme "$name" >/dev/null || true
+fi
+
+# key=value lines of the [Colors:Header][Inactive] section.
+while IFS='=' read -r key value; do
+  kwriteconfig6 --file kdeglobals --group Colors:Header --group Inactive --key "$key" "$value"
+done < <(awk '/^\[/ { inside = ($0 == "[Colors:Header][Inactive]"); next }
+              inside && /=/ { print }' "$scheme")
+
+plasma-apply-desktoptheme "$panel" >/dev/null || true
+# Let running apps and the window manager pick up the copied keys.
+dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:0 int32:0 2>/dev/null || true
+qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+printf 'Applied %s with the %s panel theme.\n' "$name" "$panel"

@@ -94,7 +94,17 @@ The installer applies these settings to the running session:
   - secondary text and links bright enough for small labels (APCA Lc 60 and 75 or more);
   - unfocused windows show dimmer title and toolbar text, the only focus cue, so side-by-side windows stay fully readable.
 
-  Pick **Spike** under System Settings → Colors & Themes → Colors, `walls/spike-wall.png` as the wallpaper, and `Papirus-Dark-Spike` under Icons.
+  Pick **Spike** under System Settings → Colors & Themes → Colors (or run `kde/apply-colors Spike`), `walls/spike-wall.png` as the wallpaper, and `Papirus-Dark-Spike` under Icons.
+- **Gruvbox Anime (optional):** a third look, also copied but not applied. `kde/GruvboxAnime.colors` keeps Gruvbox Hard's charcoal and colours but puts them only where they mean something. It goes with `walls/gruvbox-anime-wall.jpg`. Its rules:
+  - text and icons are neutral grey-white, never tinted cream or yellow;
+  - amber is only for rare emphasis (warnings, active links), not for anything seen all day;
+  - selections and focus are slate, with sliders and the active-app line in soft sage;
+  - hover feedback is small, because the eyes are already where the mouse is: the shared Plasma hover (launcher lists, tray popups, menus, window previews) is 80% of Breeze's strength, and hovering a taskbar app only stretches its line and lifts the background a little, never brighter than the active app;
+  - inactive apps keep a short grey line that is easy to see, and minimized apps a fainter one;
+  - unfocused windows show dimmer title text, as in Spike.
+
+  It has its own Plasma style, `kde/gruvbox-anime-panel` (Breeze Charcoal Panel with Gruvbox Anime's taskbar, slider, tab and hover graphics), so the other schemes keep their own colours. Run `kde/apply-colors GruvboxAnime` to switch to it.
+- **Switching looks:** `kde/apply-colors BreezeCharcoal|Spike|GruvboxAnime` applies a colour scheme together with its panel style. It also copies the dimmer unfocused-window titles, which `plasma-apply-colorscheme` leaves out, and keeps the steel-blue accent only for Breeze Charcoal, since a saved accent would replace the other schemes' own selection colours.
 - **Terminal:** Ghostty is the default terminal, so Dolphin's "Open Terminal" uses it.
 - **GTK apps:** KDE's GTK bridge is restarted so GTK apps pick up the accent straight away.
 
@@ -147,6 +157,12 @@ For additional machine-specific tweaks (DrKonqi coredump caps, inotify/BBR sysct
   - a 75% opaque background with KWin's blur behind it, for a frosted look. The background is Gruvbox's `#1d2021` a step darker (`#141617`, same hue), so the blurred wallpaper does not wash it out;
   - no title bar (move windows with `Meta`+drag), no padding, no scrollbar;
   - a cursor trail drawn by `ghostty/shaders/cursor_trail.glsl`. Adjust `DURATION` and `OPACITY` at the top of that file.
+- **Kitty** (`kitty/`, being tried out next to Ghostty):
+  - Gruvbox Hard colours on neutral grey text (the Gruvbox Anime rules), a soft white cursor with a short trail, slate selection, and a 75% opaque background with blur;
+  - text pinned to the top-left (`placement_strategy top-left`), so it does not wobble while the window is resized; no outline drawn by Kitty, which always lagged behind a resize; no scrollbar; no bell;
+  - a first window that greets with the Catnap fastfetch (`kitty/catnap.sh`), and a plain `fastfetch` in Kitty shows it too;
+  - its own Starship prompt (`kitty/starship.toml`): a green `❯` after success, a red `×` and the exit code after a failure;
+  - Vim and Neovim switch to `kitty/colors/catnap.vim` inside Kitty, which reads its colours from `kitty.conf`, so the editors always match. Elsewhere they keep Retrobox and Gruvbox.
 - **Alacritty:** the same Gruvbox Dark Hard colours and font size, kept as a spare terminal.
 - **tmux:** the prefix is `Ctrl+Space`, with `Ctrl+A` as a second prefix; press either twice to pass it to the program in the pane. The status bar uses stock Gruvbox Dark Hard, and the session chip turns from yellow to purple while the prefix is active.
 - **fastfetch:** `fastfetch/config.jsonc` shows a Fedora logo in Gruvbox blue next to three sections (system, desktop, hardware), with Nerd Font icons and Gruvbox key colours. Run `fastfetch`.
@@ -190,7 +206,7 @@ modinfo -F version nvidia
 
 ## T3 Code
 
-`t3/themes/doomsday.json` and `t3/themes/spike.json`, each with its background image, install to `~/.t3/userdata/themes`. Choose **Doomsday** or **Spike** in T3 Code's appearance settings.
+`t3/themes/doomsday.json`, `t3/themes/spike.json` and `t3/themes/gruvbox-anime.json`, each with its background image, install to `~/.t3/userdata/themes`. Choose **Doomsday**, **Spike** or **Gruvbox Anime** in T3 Code's appearance settings.
 
 Doomsday:
 
@@ -203,6 +219,15 @@ Spike matches the KDE Spike colours:
 - The Spike wallpaper blurred (12 px) and dimmed behind the chat, with a dark frosted sidebar.
 - Off-white text, lavender `#CACDF4` links and a quiet highlight on the open thread.
 - Lavender buttons with dark text. Destructive buttons (Confirm, Delete) use the same style in a soft rose, `#EBA0A7`.
+- File and thread links in chat show as lavender labels on a faint lavender pill, so they stand out from the text around them.
+
+Gruvbox Anime matches the KDE Gruvbox Anime colours:
+
+- Neutral grey-white text on charcoal, over a softly blurred copy of the Gruvbox Anime wallpaper.
+- A pastel sage Send button; Stop and recording buttons keep their own colours.
+- Graphite hovers and slate focus, with no brown or amber fills.
+- Quiet peripheral parts: the open thread's row sits one step above the sidebar, and the "Working" status is muted sage instead of bright blue. Usage and context numbers stay readable over their meters.
+- Error, warning and update text in soft red, gold and green, readable on every surface.
 
 ## Editors
 
@@ -233,6 +258,7 @@ They check:
 - **Installer:** two installs into a temporary home within the same second. Files arrive in place, Ghostty gets the shader's full path, and each run's backups survive.
 - **System tweaks:** applied twice into a temporary root with `sudo` mocked. Each tweak is added only once, and the original files are kept.
 - **Folder icons:** the theme is built from real files (no links), the Spike variant has no Papirus blue left, and an unknown colour is refused.
+- **Switching looks:** `kde/apply-colors` with the KDE tools mocked. Gruvbox Anime gets its dimmer unfocused titles, its panel style and no saved accent; Breeze Charcoal keeps its accent; an unknown scheme is refused.
 - **Shortcuts:** key codes match Qt's.
 
 The installer and system checks need Fedora and a non-root user. Live KDE changes are not tested here, but `python3 kde/shortcuts.py --check` compares the shortcuts against a running session.

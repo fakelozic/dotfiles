@@ -1,0 +1,1 @@
+launch kitten run-shell /bin/sh -c 'exec /bin/sh ~/.config/kitty/catnap.sh'

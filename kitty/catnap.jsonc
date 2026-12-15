@@ -1,0 +1,29 @@
+{
+  "logo": {
+    "type": "kitty-direct",
+    "source": "~/.config/kitty/catnap-amber.png",
+    "width": 26,
+    "height": 8,
+    "padding": { "left": 0, "right": 3, "top": 0 }
+  },
+  "display": {
+    "pipe": false,
+    "separator": " ",
+    "key": { "width": 12 },
+    "color": {
+      "keys": "38;2;214;157;97",
+      "output": "38;2;235;219;178"
+    }
+  },
+  "modules": [
+    { "type": "title", "format": "{#1;33}{user-name}{#0;90}@{#1;36}{host-name}" },
+    "break",
+    { "type": "os", "key": "  os", "format": "{name} {version-id}" },
+    { "type": "kernel", "key": "  kernel", "format": "{release}" },
+    { "type": "de", "key": "  desktop", "format": "{pretty-name} {version}" },
+    { "type": "uptime", "key": "󰅐  uptime" },
+    "break",
+    { "type": "custom", "format": "{#31}●  {#33}●  {#32}●  {#36}●  {#34}●  {#35}●  {#37}●" },
+    "break"
+  ]
+}

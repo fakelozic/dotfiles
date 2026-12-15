@@ -24,6 +24,49 @@ def load_shortcuts():
     return module
 
 
+class ApplyColorsTests(unittest.TestCase):
+    """kde/apply-colors with the KDE tools replaced by loggers."""
+
+    def run_apply(self, scheme):
+        with tempfile.TemporaryDirectory(prefix="dotfiles-apply-colors-") as name:
+            root = Path(name)
+            bin_dir, data = root / "bin", root / "share"
+            bin_dir.mkdir()
+            (data / "color-schemes").mkdir(parents=True)
+            for colors in REPO.glob("kde/*.colors"):
+                (data / "color-schemes" / colors.name).write_bytes(colors.read_bytes())
+            log = root / "log"
+            for tool in ("plasma-apply-colorscheme", "plasma-apply-desktoptheme", "kwriteconfig6",
+                         "dbus-send", "qdbus6"):
+                executable(bin_dir / tool, f'#!/bin/sh\necho "{tool} $*" >> "{log}"\n')
+            env = os.environ.copy()
+            env.update(PATH=f"{bin_dir}:/usr/bin:/bin", XDG_DATA_HOME=str(data))
+            result = subprocess.run(["/bin/bash", str(REPO / "kde/apply-colors"), scheme],
+                                    env=env, capture_output=True, text=True)
+            return result, (log.read_text() if log.exists() else "")
+
+    def test_gruvbox_anime_gets_inactive_titles_and_its_panel(self):
+        result, log = self.run_apply("GruvboxAnime")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("plasma-apply-colorscheme GruvboxAnime", log)
+        self.assertIn("plasma-apply-desktoptheme gruvbox-anime-panel", log)
+        # The dimmer unfocused-window title that plasma-apply-colorscheme drops.
+        self.assertIn("--group Colors:Header --group Inactive --key ForegroundNormal 177,179,181", log)
+        # A saved accent colour would replace the scheme's own selection colour.
+        self.assertIn("--key AccentColor --delete", log)
+
+    def test_breeze_charcoal_keeps_the_steel_blue_accent(self):
+        result, log = self.run_apply("BreezeCharcoal")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("plasma-apply-colorscheme --accent-color #477791", log)
+        self.assertIn("plasma-apply-desktoptheme breeze-charcoal-panel", log)
+
+    def test_unknown_scheme_is_refused(self):
+        result, log = self.run_apply("NoSuchScheme")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(log, "")
+
+
 class EditorPrerequisiteTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="dotfiles-editor-test-")
@@ -110,14 +153,15 @@ class InstallTests(unittest.TestCase):
                              (REPO / "mise/config.toml").read_bytes())
             self.assertEqual((target / ".config/nvim/.stylua.toml").read_bytes(),
                              (REPO / "nvim/.stylua.toml").read_bytes())
-            for name in ("doomsday.json", "doomsday.jpg", "spike.json", "spike.jpg"):
+            for name in ("doomsday.json", "doomsday.jpg", "spike.json", "spike.jpg",
+                         "gruvbox-anime.json", "gruvbox-anime.jpg"):
                 self.assertEqual((target / ".t3/userdata/themes" / name).read_bytes(),
                                  (REPO / "t3/themes" / name).read_bytes())
-            for wall in ("cat-wall.jpeg", "doom-wall.jpg", "spike-wall.png"):
+            for wall in ("cat-wall.jpeg", "doom-wall.jpg", "spike-wall.png", "gruvbox-anime-wall.jpg"):
                 self.assertEqual((target / "walls" / wall).read_bytes(), (REPO / "walls" / wall).read_bytes())
             for widget in ("org.fak3.desktops", "org.fak3.ramindicator"):
                 self.assertTrue((target / ".local/share/plasma/plasmoids" / widget / "metadata.json").is_file())
-            for scheme in ("BreezeCharcoal.colors", "Spike.colors"):
+            for scheme in ("BreezeCharcoal.colors", "Spike.colors", "GruvboxAnime.colors"):
                 self.assertEqual((target / ".local/share/color-schemes" / scheme).read_bytes(),
                                  (REPO / "kde" / scheme).read_bytes())
             theme = target / ".local/share/plasma/desktoptheme/breeze-charcoal-panel"
@@ -125,6 +169,16 @@ class InstallTests(unittest.TestCase):
                           "widgets/tasks.svgz"):
                 self.assertEqual((theme / asset).read_bytes(),
                                  (REPO / "kde/breeze-charcoal-panel" / asset).read_bytes())
+            gruvbox_panel = target / ".local/share/plasma/desktoptheme/gruvbox-anime-panel"
+            for asset in ("metadata.json", "plasmarc", "solid/widgets/panel-background.svgz",
+                          "widgets/slider.svgz", "widgets/tabbar.svgz", "widgets/tasks.svgz",
+                          "widgets/viewitem.svgz"):
+                self.assertEqual((gruvbox_panel / asset).read_bytes(),
+                                 (REPO / "kde/gruvbox-anime-panel" / asset).read_bytes())
+            for name in ("kitty.conf", "starship.toml", "catnap.sh", "catnap.jsonc", "catnap-amber.png",
+                         "startup.session", "colors/catnap.vim"):
+                self.assertEqual((target / ".config/kitty" / name).read_bytes(),
+                                 (REPO / "kitty" / name).read_bytes())
             # Ghostty gets the shader as a full path into the target home.
             ghostty = (target / ".config/ghostty/config.ghostty").read_text()
             self.assertIn(f"custom-shader = {target}/.config/ghostty/shaders/cursor_trail.glsl", ghostty)

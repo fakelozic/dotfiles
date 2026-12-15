@@ -93,4 +93,10 @@ augroup minimal_vim_colors
   autocmd!
   autocmd ColorScheme retrobox call s:MinimalColors()
 augroup END
-colorscheme retrobox
+" Inside Kitty, use the Kitty palette (kitty/colors/catnap.vim); Retrobox everywhere else.
+if $TERM ==# 'xterm-kitty' || !empty($KITTY_WINDOW_ID)
+  set runtimepath^=~/.config/kitty
+  colorscheme catnap
+else
+  colorscheme retrobox
+endif

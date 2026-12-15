@@ -23,6 +23,17 @@ alias ezt="eza -T --icons --group-directories-first --level=2"
 alias pstat='stat -c "%A %a %n"'
 alias refresh='source ~/.zshrc'
 
+# In Kitty, a plain interactive `fastfetch` shows the Catnap greeting (kitty/catnap.sh).
+if [[ -n $KITTY_WINDOW_ID ]]; then
+  function fastfetch() {
+    if [[ $# -eq 0 && -t 1 && -r $HOME/.config/kitty/catnap.sh ]]; then
+      /bin/sh "$HOME/.config/kitty/catnap.sh"
+    else
+      command fastfetch "$@"
+    fi
+  }
+fi
+
 # Attempt both update managers and report failures from either one.
 unalias suup 2>/dev/null || :
 function suup() {

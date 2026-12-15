@@ -742,6 +742,13 @@ require('lazy').setup({
     'ellisonleao/gruvbox.nvim',
     priority = 1000, -- Make sure to load this before all the other start plugins.
     config = function()
+      -- Inside Kitty, use the Kitty palette (kitty/colors/catnap.vim) instead of Gruvbox.
+      if vim.env.TERM == 'xterm-kitty' or (vim.env.KITTY_WINDOW_ID or '') ~= '' then
+        vim.opt.rtp:prepend(vim.fn.expand '~/.config/kitty')
+        vim.cmd.colorscheme 'catnap'
+        return
+      end
+
       ---@diagnostic disable-next-line: missing-fields
       require('gruvbox').setup {
         italic = { comments = false },
